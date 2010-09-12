@@ -1,3 +1,7 @@
 h3. Resources
 
 * **Blog Post:** http://www.intridea.com/2007/12/4/announcing-acts_as_taggable_on
+
+h3. Errata
+
+In the readme, to migrate the database, instead of "rake db/migrate", it should be "rake db:migrate"
