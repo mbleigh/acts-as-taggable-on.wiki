@@ -6,4 +6,4 @@
 ### Configuration
 To change the tag list delimiter, do this in your config/application.rb:
 
-    ActsAsTaggableOn::TagList.delimiter = ' ' # use space as delimiter
+    ActsAsTaggableOn.delimiter = ' ' # use space as delimiter
