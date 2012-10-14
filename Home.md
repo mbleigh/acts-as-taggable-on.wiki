@@ -20,3 +20,7 @@ If you want force tags to be saved downcased:
 If you want tags to be saved parametrized (you can redefine to_param as well):
 
     ActsAsTaggableOn.force_parameterize = true
+
+If you want tags to be matched case-sensitively:
+
+    ActsAsTaggableOn.strict_case_match = true
