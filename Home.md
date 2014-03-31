@@ -5,7 +5,7 @@
 * **Screencast:** [[http://railscasts.com/episodes/382-tagging]]
 
 ### Configuration
-To change the tag list delimiter, do this in your config/application.rb:
+To change the tag list delimiter, do this in your config/initializers/acts_as_taggable_on.rb:
 
     ActsAsTaggableOn.delimiter = ' ' # use space as delimiter
 
