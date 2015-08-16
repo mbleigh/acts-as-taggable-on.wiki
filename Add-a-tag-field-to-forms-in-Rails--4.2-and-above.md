@@ -16,4 +16,4 @@ rather than
 ```ruby
 <input type="text" value="ruby, rails" name="post[tag_list]" id="post_tag_list">
 ```
-For more information see #620.
+For more information see [#620](https://github.com/mbleigh/acts-as-taggable-on/issues/620).
