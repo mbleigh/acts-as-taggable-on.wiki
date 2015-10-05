@@ -24,3 +24,7 @@ If you want tags to be saved parametrized (you can redefine to_param as well):
 If you want tags to be matched case-sensitively:
 
     ActsAsTaggableOn.strict_case_match = true
+
+If you are encountering deadlocks (perhaps while tagging many ActiveRecord objects in a queue) you can turn off the tag counter:
+
+    ActsAsTaggableOn.tags_counter = false 
