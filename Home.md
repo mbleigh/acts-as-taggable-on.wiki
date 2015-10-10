@@ -25,6 +25,18 @@ If you want tags to be matched case-sensitively:
 
     ActsAsTaggableOn.strict_case_match = true
 
-If you are encountering deadlocks (perhaps while tagging many ActiveRecord objects in a queue) you can turn off the tag counter:
+#### Counter Cache ####
+
+ActsAsTaggableOn updates a counter cache on tagging operations between the Tag and Tagging model. If you are encountering deadlocks, perhaps while tagging many ActiveRecord objects in a queue, you can turn disable the tag counter cache:
 
     ActsAsTaggableOn.tags_counter = false 
+
+and reset counters afterward with:
+
+```
+ActsAsTaggableOn::Tag.pluck(:id).each do |id|
+   ActsAsTaggableOn::Tag.reset_counters(id, :taggings)
+end
+```
+
+An alternate solution is calculating the counter cache less often and [[asynchronously using a queue]](https://github.com/wanelo/counter-cache).
