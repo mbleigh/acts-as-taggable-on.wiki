@@ -39,4 +39,4 @@ ActsAsTaggableOn::Tag.pluck(:id).each do |id|
 end
 ```
 
-An alternate solution is calculating the counter cache less often and [[asynchronously using a queue]](https://github.com/wanelo/counter-cache).
+An alternate solution is calculating the counter cache less often and [asynchronously using a queue](https://github.com/wanelo/counter-cache).
