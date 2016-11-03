@@ -1,8 +1,7 @@
 In Rails 4.2 and above you must construct the field that accepts the tags the following way:
 ```ruby
-<%= f.text_field :tag_list, value: @post.tag_list.to_s %>
+<%= f.text_field :tag_list, value: f.object.tag_list.to_s %>
 ```
-where `@post` is the taggable object.
 
 This is because `ActionView::Helpers::Tags::TextField` no longer calls html_safe on its value, which means that for a post with tag_list `['ruby', 'rails']`, the following erb block
 ```ruby
