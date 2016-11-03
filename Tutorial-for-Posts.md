@@ -72,7 +72,7 @@ The important machinery here is whitelisting tag_list from the params.
 <%= form_for post do |f| %>
   <%= f.text_field :title %>
   <%= f.text_area :body %>
-  <%= f.text_field :tag_list %>
+  <%= f.text_field :tag_list, value: f.object.tag_list.to_s %>
   <%= f.submit %>
 <% end %>
 ```
