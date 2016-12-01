@@ -15,4 +15,11 @@ rather than
 ```ruby
 <input type="text" value="ruby, rails" name="post[tag_list]" id="post_tag_list">
 ```
+
+If using simple_form, correct syntax is:
+
+```ruby
+<%= f.text_field :tag_list, input_html: {value: f.object.tag_list.to_s} %>
+```
+
 For more information see [#620](https://github.com/mbleigh/acts-as-taggable-on/issues/620).
