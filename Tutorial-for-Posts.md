@@ -2,7 +2,7 @@ Tutorial is based on [https://www.reddit.com/r/rails/comments/2chtgw/tagging_in_
 
 This assumes that you have already created posts. You can quickly generate posts by running `rails generate scaffold Post title:string content:text`
 
-###Installation for Rails 4
+### Installation for Rails 4
 
 Gemfile
 
@@ -22,7 +22,7 @@ terminal
 This creates some tables and doesn't need to know anything specific about your models.
 The models and concerns for working with these tables (Tag, Tagging, etc) live [inside the gem](https://github.com/mbleigh/acts-as-taggable-on/tree/master/lib/acts_as_taggable_on).
 
-###Model integration
+### Model integration
 
 app/models/post.rb
 
@@ -46,7 +46,7 @@ post.tag_list
 `#tag_list=` takes a string and splits it up, using the resulting substrings to find_or_create Tags, and associate them with the taggable thing (eg, Post), through Taggings. You don't need to know this.
 The important thing is that, with `#tag_list=` we can manage tags via a comma-separated-list in a text field in a form.
 
-###Controller integration
+### Controller integration
 
 ```ruby
 # app/controllers/posts_controller.rb
@@ -64,7 +64,7 @@ end
 
 The important machinery here is whitelisting tag_list from the params.
 
-###Form integration
+### Form integration
 
 ```erb
 # app/views/posts/_form.html.erb
@@ -79,7 +79,7 @@ The important machinery here is whitelisting tag_list from the params.
 
 Now you can create tags for stuff. How about displaying them? Couple options, I'll go through the most explicit (a TagsController with index and show actions), but they can be rolled up into other controllers/actions.
 
-###Controller
+### Controller
 
 ```ruby
 # config/routes.rb
@@ -105,7 +105,7 @@ end
 
 It's unfortunate we have to do this slightly awkward workaround with `Post.tagged_with(@tag.name)` in `tags#show`. The `ActsAsTaggableOn::Tag` model does not have a built-in relationship with its taggable types (this is a necessary consequence of some polymorphism which we're not using here). We could add one for Post, but this way is easier to demonstrate.
 
-###Tags Views
+### Tags Views
 
 ```erb
 # app/views/acts_as_taggable_on/tags/_tag.html.erb
@@ -125,7 +125,7 @@ It's unfortunate we have to do this slightly awkward workaround with `Post.tagge
 
 Note the partial path is acts_as_taggable_on/tags/tag. This is so we can just say render @tags and let rails do its implicit magic. There are other ways to organize everything, but this is the simplest.
 
-###View integration
+### View integration
 
 ```erb
 # app/views/posts/_post.html.erb
